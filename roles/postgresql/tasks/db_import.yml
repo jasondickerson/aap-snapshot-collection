@@ -23,6 +23,7 @@
         argv:
           - pg_restore
           - --clean
+          - --create
           - --if-exists
           - --no-owner
           - -h
@@ -68,7 +69,7 @@
         pod: '{{ ocp_utils_temp_pod_name }}'
         container: postgres
         command: >-
-          sh -c 'PGPASSWORD="$1" pg_restore --clean --if-exists --no-owner
+          sh -c 'PGPASSWORD="$1" pg_restore --clean --create --if-exists --no-owner
           -h {{ postgresql_auth_settings.default.HOST }}
           -p {{ postgresql_auth_settings.default.PORT }}
           -U {{ postgresql_auth_settings.default.USER }}
